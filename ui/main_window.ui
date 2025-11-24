@@ -1,0 +1,791 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+    <class>MainWindow</class>
+    <widget class="QMainWindow" name="MainWindow">
+        <property name="geometry">
+            <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>1200</width>
+                <height>800</height>
+            </rect>
+        </property>
+        <property name="windowTitle">
+            <string>AI Image Generator</string>
+        </property>
+        <widget class="QWidget" name="centralwidget">
+            <widget class="QTabWidget" name="tabWidget">
+                <property name="geometry">
+                    <rect>
+                        <x>30</x>
+                        <y>20</y>
+                        <width>1180</width>
+                        <height>750</height>
+                    </rect>
+                </property>
+                <property name="currentIndex">
+                    <number>0</number>
+                </property>
+                <widget class="QWidget" name="widget">
+                    <attribute name="title">
+                        <string>Генератор</string>
+                    </attribute>
+                    <widget class="QTextEdit" name="prompt_input">
+                        <property name="geometry">
+                            <rect>
+                                <x>30</x>
+                                <y>40</y>
+                                <width>451</width>
+                                <height>131</height>
+                            </rect>
+                        </property>
+                        <property name="placeholderText">
+                            <string>Введите промпт для генерации изображения...</string>
+                        </property>
+                    </widget>
+                    <widget class="QLabel" name="image_label">
+                        <property name="geometry">
+                            <rect>
+                                <x>510</x>
+                                <y>110</y>
+                                <width>361</width>
+                                <height>321</height>
+                            </rect>
+                        </property>
+                        <property name="styleSheet">
+                            <string notr="true">border: 2px dashed #ccc; color: #666;</string>
+                        </property>
+                        <property name="text">
+                            <string>Здесь будет сгенерированное изображение</string>
+                        </property>
+                        <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                        </property>
+                    </widget>
+                    <widget class="QGroupBox" name="groupBox">
+                        <property name="geometry">
+                            <rect>
+                                <x>30</x>
+                                <y>190</y>
+                                <width>451</width>
+                                <height>241</height>
+                            </rect>
+                        </property>
+                        <property name="title">
+                            <string>Настройки генерации</string>
+                        </property>
+                        <widget class="QComboBox" name="quality_combo">
+                            <property name="geometry">
+                                <rect>
+                                    <x>240</x>
+                                    <y>60</y>
+                                    <width>161</width>
+                                    <height>51</height>
+                                </rect>
+                            </property>
+                        </widget>
+                        <widget class="QPushButton" name="generate_btn">
+                            <property name="geometry">
+                                <rect>
+                                    <x>240</x>
+                                    <y>160</y>
+                                    <width>161</width>
+                                    <height>51</height>
+                                </rect>
+                            </property>
+                            <property name="styleSheet">
+                                <string notr="true">background: #667eea; color: white; font-weight: bold; border-radius:
+                                    8px;
+                                </string>
+                            </property>
+                            <property name="text">
+                                <string>Сгенерировать</string>
+                            </property>
+                        </widget>
+                        <widget class="QComboBox" name="model_combo">
+                            <property name="geometry">
+                                <rect>
+                                    <x>20</x>
+                                    <y>60</y>
+                                    <width>181</width>
+                                    <height>51</height>
+                                </rect>
+                            </property>
+                        </widget>
+                        <widget class="QComboBox" name="negative_combo">
+                            <property name="geometry">
+                                <rect>
+                                    <x>20</x>
+                                    <y>160</y>
+                                    <width>181</width>
+                                    <height>51</height>
+                                </rect>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" name="label">
+                            <property name="geometry">
+                                <rect>
+                                    <x>30</x>
+                                    <y>30</y>
+                                    <width>53</width>
+                                    <height>13</height>
+                                </rect>
+                            </property>
+                            <property name="text">
+                                <string>Модель AI</string>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" name="label_3">
+                            <property name="geometry">
+                                <rect>
+                                    <x>240</x>
+                                    <y>30</y>
+                                    <width>101</width>
+                                    <height>16</height>
+                                </rect>
+                            </property>
+                            <property name="text">
+                                <string>Качество</string>
+                            </property>
+                        </widget>
+                        <widget class="QLabel" name="label_2">
+                            <property name="geometry">
+                                <rect>
+                                    <x>20</x>
+                                    <y>130</y>
+                                    <width>111</width>
+                                    <height>16</height>
+                                </rect>
+                            </property>
+                            <property name="text">
+                                <string>Исключения</string>
+                            </property>
+                        </widget>
+                    </widget>
+                    <widget class="QLabel" name="generation_status_label">
+                        <property name="geometry">
+                            <rect>
+                                <x>510</x>
+                                <y>450</y>
+                                <width>361</width>
+                                <height>30</height>
+                            </rect>
+                        </property>
+                        <property name="styleSheet">
+                            <string notr="true">background: #48bb78; color: white; padding: 5px; border-radius: 5px;
+                                font-weight: bold;
+                            </string>
+                        </property>
+                        <property name="text">
+                            <string>Готов к генерации</string>
+                        </property>
+                        <property name="alignment">
+                            <set>Qt::AlignCenter</set>
+                        </property>
+                    </widget>
+                </widget>
+                <widget class="QWidget" name="tab_3">
+                    <attribute name="title">
+                        <string>Галерея</string>
+                    </attribute>
+                    <layout class="QVBoxLayout" name="verticalLayout">
+                        <item>
+                            <widget class="QGroupBox" name="stats_group">
+                                <property name="title">
+                                    <string>Статистика</string>
+                                </property>
+                                <layout class="QHBoxLayout" name="horizontalLayout">
+                                    <item>
+                                        <widget class="QFrame" name="stat_all">
+                                            <property name="frameShape">
+                                                <enum>QFrame::StyledPanel</enum>
+                                            </property>
+                                            <property name="frameShadow">
+                                                <enum>QFrame::Raised</enum>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="verticalLayout_2">
+                                                <item>
+                                                    <widget class="QLabel" name="stat_all_icon">
+                                                        <property name="text">
+                                                            <string>🖼️</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_all_count">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-size: 24px; font-weight: bold;
+                                                                color: #667eea;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>0</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_all_label">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-weight: bold; text-transform:
+                                                                uppercase;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>Все изображения</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                            </layout>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QFrame" name="stat_fast">
+                                            <property name="frameShape">
+                                                <enum>QFrame::StyledPanel</enum>
+                                            </property>
+                                            <property name="frameShadow">
+                                                <enum>QFrame::Raised</enum>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="verticalLayout_3">
+                                                <item>
+                                                    <widget class="QLabel" name="stat_fast_icon">
+                                                        <property name="text">
+                                                            <string>⚡</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_fast_count">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-size: 24px; font-weight: bold;
+                                                                color: #48bb78;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>0</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_fast_label">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-weight: bold; text-transform:
+                                                                uppercase;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>Быстрые</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                            </layout>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QFrame" name="stat_medium">
+                                            <property name="frameShape">
+                                                <enum>QFrame::StyledPanel</enum>
+                                            </property>
+                                            <property name="frameShadow">
+                                                <enum>QFrame::Raised</enum>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="verticalLayout_4">
+                                                <item>
+                                                    <widget class="QLabel" name="stat_medium_icon">
+                                                        <property name="text">
+                                                            <string>⭐</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_medium_count">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-size: 24px; font-weight: bold;
+                                                                color: #ed8936;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>0</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_medium_label">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-weight: bold; text-transform:
+                                                                uppercase;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>Средние</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                            </layout>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QFrame" name="stat_high">
+                                            <property name="frameShape">
+                                                <enum>QFrame::StyledPanel</enum>
+                                            </property>
+                                            <property name="frameShadow">
+                                                <enum>QFrame::Raised</enum>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="verticalLayout_5">
+                                                <item>
+                                                    <widget class="QLabel" name="stat_high_icon">
+                                                        <property name="text">
+                                                            <string>💎</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_high_count">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-size: 24px; font-weight: bold;
+                                                                color: #e53e3e;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>0</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                                <item>
+                                                    <widget class="QLabel" name="stat_high_label">
+                                                        <property name="styleSheet">
+                                                            <string notr="true">font-weight: bold; text-transform:
+                                                                uppercase;
+                                                            </string>
+                                                        </property>
+                                                        <property name="text">
+                                                            <string>Высокие</string>
+                                                        </property>
+                                                        <property name="alignment">
+                                                            <set>Qt::AlignCenter</set>
+                                                        </property>
+                                                    </widget>
+                                                </item>
+                                            </layout>
+                                        </widget>
+                                    </item>
+                                </layout>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QGroupBox" name="controls_group">
+                                <property name="title">
+                                    <string>Управление</string>
+                                </property>
+                                <layout class="QVBoxLayout" name="verticalLayout_6">
+                                    <item>
+                                        <layout class="QHBoxLayout" name="horizontalLayout_2">
+                                            <item>
+                                                <widget class="QGroupBox" name="actions_group">
+                                                    <property name="title">
+                                                        <string>⚡ Быстрые действия</string>
+                                                    </property>
+                                                    <layout class="QHBoxLayout" name="horizontalLayout_3">
+                                                        <item>
+                                                            <widget class="QPushButton" name="download_all_btn">
+                                                                <property name="text">
+                                                                    <string>📥 Скачать все</string>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                        <item>
+                                                            <widget class="QPushButton" name="archive_btn">
+                                                                <property name="text">
+                                                                    <string>📦 Перейти в архив</string>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                        <item>
+                                                            <widget class="QPushButton" name="new_image_btn">
+                                                                <property name="text">
+                                                                    <string>✨ Новое изображение</string>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                    </layout>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QGroupBox" name="grid_group">
+                                                    <property name="title">
+                                                        <string>🔍 Размер сетки</string>
+                                                    </property>
+                                                    <layout class="QHBoxLayout" name="horizontalLayout_4">
+                                                        <item>
+                                                            <widget class="QPushButton" name="grid_large_btn">
+                                                                <property name="text">
+                                                                    <string>Большая</string>
+                                                                </property>
+                                                                <property name="checkable">
+                                                                    <bool>true</bool>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                        <item>
+                                                            <widget class="QPushButton" name="grid_medium_btn">
+                                                                <property name="text">
+                                                                    <string>Средняя</string>
+                                                                </property>
+                                                                <property name="checkable">
+                                                                    <bool>true</bool>
+                                                                </property>
+                                                                <property name="checked">
+                                                                    <bool>true</bool>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                        <item>
+                                                            <widget class="QPushButton" name="grid_small_btn">
+                                                                <property name="text">
+                                                                    <string>Маленькая</string>
+                                                                </property>
+                                                                <property name="checkable">
+                                                                    <bool>true</bool>
+                                                                </property>
+                                                            </widget>
+                                                        </item>
+                                                    </layout>
+                                                </widget>
+                                            </item>
+                                        </layout>
+                                    </item>
+                                    <item>
+                                        <layout class="QHBoxLayout" name="horizontalLayout_5">
+                                            <item>
+                                                <widget class="QComboBox" name="quality_filter">
+                                                    <property name="placeholderText" stdset="0">
+                                                        <string>🎚️ Качество</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QComboBox" name="sort_filter">
+                                                    <property name="placeholderText" stdset="0">
+                                                        <string>📊 Сортировка</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QPushButton" name="reset_filters_btn">
+                                                    <property name="text">
+                                                        <string>🔄 Сбросить фильтры</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                        </layout>
+                                    </item>
+                                </layout>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QScrollArea" name="gallery_scroll">
+                                <property name="widgetResizable">
+                                    <bool>true</bool>
+                                </property>
+                                <widget class="QWidget" name="scrollAreaWidgetContents">
+                                    <property name="geometry">
+                                        <rect>
+                                            <x>0</x>
+                                            <y>0</y>
+                                            <width>63</width>
+                                            <height>18</height>
+                                        </rect>
+                                    </property>
+                                    <layout class="QGridLayout" name="gridLayout"/>
+                                </widget>
+                            </widget>
+                        </item>
+                    </layout>
+                </widget>
+                <widget class="QWidget" name="tab_4">
+                    <attribute name="title">
+                        <string>Архив</string>
+                    </attribute>
+                </widget>
+                <widget class="QWidget" name="tab_2">
+    <attribute name="title">
+        <string>История</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="verticalLayout_7">
+        <item>
+            <widget class="QFrame" name="history_controls">
+                <property name="styleSheet">
+                    <string notr="true">background: #e0e0e0; border: 2px outset #c0c0c0; padding: 5px;</string>
+                </property>
+                <layout class="QHBoxLayout" name="horizontalLayout_6">
+                    <item>
+                        <widget class="QLabel" name="label_4">
+                            <property name="text">
+                                <string>Поиск:</string>
+                            </property>
+                            <property name="styleSheet">
+                                <string notr="true">font-weight: bold; color: #000080;</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QLineEdit" name="history_search">
+                            <property name="styleSheet">
+                                <string notr="true">background: white; border: 1px inset #c0c0c0; padding: 2px;
+                                font-family: "Courier New";</string>
+                            </property>
+                            <property name="placeholderText">
+                                <string>Введите текст промпта...</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="history_refresh">
+                            <property name="text">
+                                <string>🔄 Обновить</string>
+                            </property>
+                            <property name="styleSheet">
+                                <string notr="true">QPushButton {
+                                    background: #008080;
+                                    color: white;
+                                    border: 2px outset #008080;
+                                    padding: 3px 10px;
+                                    font-weight: bold;
+                                    }
+                                    QPushButton:hover {
+                                    background: #006666;
+                                    }
+                                    QPushButton:pressed {
+                                    border: 2px inset #008080;
+                                    }
+                                </string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="history_clear">
+                            <property name="text">
+                                <string>🗑️ Очистить</string>
+                            </property>
+                            <property name="styleSheet">
+                                <string notr="true">QPushButton {
+                                    background: #800000;
+                                    color: white;
+                                    border: 2px outset #800000;
+                                    padding: 3px 10px;
+                                    font-weight: bold;
+                                    }
+                                    QPushButton:hover {
+                                    background: #660000;
+                                    }
+                                    QPushButton:pressed {
+                                    border: 2px inset #800000;
+                                    }
+                                </string>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </widget>
+        </item>
+        <item>
+            <widget class="QTableWidget" name="history_table">
+                <property name="styleSheet">
+                    <string notr="true">QTableWidget {
+                        background: white;
+                        border: 2px inset #c0c0c0;
+                        gridline-color: #c0c0c0;
+                        }
+                        QTableWidget::item {
+                        border: 1px solid #d0d0d0;
+                        padding: 2px;
+                        }
+                        QTableWidget::item:selected {
+                        background: #000080;
+                        color: white;
+                        }
+                        QHeaderView::section {
+                        background: #008080;
+                        color: white;
+                        border: 1px solid #006666;
+                        padding: 4px;
+                        font-weight: bold;
+                        }
+                    </string>
+                </property>
+                <property name="editTriggers">
+                    <set>QAbstractItemView::NoEditTriggers</set>
+                </property>
+                <property name="selectionBehavior">
+                    <enum>QAbstractItemView::SelectRows</enum>
+                </property>
+                <property name="columnCount">
+                    <number>5</number>
+                </property>
+                <property name="rowCount">
+                    <number>0</number>
+                </property>
+                <attribute name="horizontalHeaderVisible">
+                    <bool>true</bool>
+                </attribute>
+                <attribute name="horizontalHeaderCascadingSectionResizes">
+                    <bool>false</bool>
+                </attribute>
+                <attribute name="horizontalHeaderHighlightSections">
+                    <bool>true</bool>
+                </attribute>
+                <attribute name="horizontalHeaderStretchLastSection">
+                    <bool>true</bool>
+                </attribute>
+                <column>
+                    <property name="text">
+                        <string>Промпт</string>
+                    </property>
+                </column>
+                <column>
+                    <property name="text">
+                        <string>Модель</string>
+                    </property>
+                </column>
+                <column>
+                    <property name="text">
+                        <string>Качество</string>
+                    </property>
+                </column>
+                <column>
+                    <property name="text">
+                        <string>Дата</string>
+                    </property>
+                </column>
+                <column>
+                    <property name="text">
+                        <string>Действие</string>
+                    </property>
+                </column>
+            </widget>
+        </item>
+        <item>
+            <widget class="QLabel" name="history_status">
+                <property name="styleSheet">
+                    <string notr="true">background: #e0e0e0; border: 1px inset #c0c0c0; padding: 3px;
+                    color: #000080; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                    <string>Загрузка истории промптов...</string>
+                </property>
+                <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                </property>
+            </widget>
+        </item>
+    </layout>
+</widget>
+            </widget>
+            <widget class="QLabel" name="queue_status_label">
+                <property name="geometry">
+                    <rect>
+                        <x>679</x>
+                        <y>10</y>
+                        <width>131</width>
+                        <height>30</height>
+                    </rect>
+                </property>
+                <property name="styleSheet">
+                    <string notr="true">background: #667eea; color: white; padding: 2px 6px; border-radius: 8px;
+                        font-size: 11px;
+                    </string>
+                </property>
+                <property name="text">
+                    <string>📊 Очередь: 0</string>
+                </property>
+            </widget>
+            <widget class="QLabel" name="server_status_label">
+                <property name="geometry">
+                    <rect>
+                        <x>859</x>
+                        <y>10</y>
+                        <width>161</width>
+                        <height>30</height>
+                    </rect>
+                </property>
+                <property name="styleSheet">
+                    <string notr="true">background: #48bb78; color: white; padding: 2px 6px; border-radius: 8px;
+                        font-size: 11px; margin-right: 5px;
+                    </string>
+                </property>
+                <property name="text">
+                    <string>🟢 Сервер онлайн</string>
+                </property>
+            </widget>
+        </widget>
+        <widget class="QMenuBar" name="menubar">
+            <property name="geometry">
+                <rect>
+                    <x>0</x>
+                    <y>0</y>
+                    <width>1046</width>
+                    <height>21</height>
+                </rect>
+            </property>
+            <widget class="QMenu" name="menu">
+                <property name="title">
+                    <string>Файл</string>
+                </property>
+            </widget>
+            <widget class="QMenu" name="menu_2">
+                <property name="title">
+                    <string>Настройки</string>
+                </property>
+                <addaction name="action"/>
+            </widget>
+            <addaction name="menu"/>
+            <addaction name="menu_2"/>
+        </widget>
+        <widget class="QStatusBar" name="statusbar">
+            <property name="styleSheet">
+                <string notr="true">QStatusBar::item { border: none; }</string>
+            </property>
+        </widget>
+        <action name="action">
+            <property name="text">
+                <string>Настройка сервера</string>
+            </property>
+        </action>
+    </widget>
+    <resources/>
+    <connections/>
+</ui>

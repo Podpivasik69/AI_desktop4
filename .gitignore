@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Data files
+auth_config.json
+server_images/
+data/
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
